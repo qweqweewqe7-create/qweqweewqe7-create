@@ -9,7 +9,7 @@ Most of my work lives in upstream pull requests and bug reports rather than stan
 ### Selected Upstream Work
 
 #### vLLM Semantic Router (`vllm-sr`)
-- **[#7967 (Accepted Feature)](https://github.com/vllm-project/semantic-router/issues/7967)** — Analyzed why `triton_gfx942` fused RMSNorm kernels lose bit-exactness on RDNA4 (`gfx1201` wave32 vs. wave64 reduction order); wave-size-aware reduction restores bit-exactness with eager ops and speeds up `d3-edge` ~2x.
+- **[#8016 (PR)](https://github.com/vllm-project/semantic-router/pull/8016)** / **[#7967 (Accepted Feature)](https://github.com/vllm-project/semantic-router/issues/7967)** — Made the `triton_gfx942` fused RMSNorm kernels bit-exact on RDNA4 by following the device's reduction order (`gfx1201` wave32 vs. `gfx942` wave64, `gfx942` assembly unchanged); `d3-edge` answers 1k-token requests ~2x faster. Validated on Windows and Linux ROCm (WSL2); along the way fixed a latent FLA autotune-bucket mismatch in the static-regions gated-delta path, and kept the default-convolution prep on `gfx942` after showing `causal-conv1d` builds for `gfx1201` can fuse its math into FMAs.
 - **[#8013 (PR)](https://github.com/vllm-project/semantic-router/pull/8013)** / **[#7965 (Accepted Bug)](https://github.com/vllm-project/semantic-router/issues/7965)** — Guarded POSIX-only `pwd` import so `vllm-srun` starts on Windows.
 
 #### ROCm Composable Kernel (`ROCm/rocm-libraries`)
