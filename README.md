@@ -2,7 +2,7 @@
 
 Undergraduate developer working on GPU systems software and AI inference performance on AMD ROCm: from ISA-level HIP / Triton kernels to a standalone multi-GPU inference engine and Windows HIP runtime (CLR) behavior. Most of the work targets RDNA4 (`gfx1201` RX 9070 XT & `gfx1200` RX 9060 XT).
 
-Apart from the engine below, most of my work lives in upstream pull requests and bug reports, indexed on this page. Every optimization is validated with alternating A/B runs, bit-exactness or KLD checks, and upstream test suites.
+Apart from the engine below, most of my work lives in upstream pull requests and bug reports, indexed on this page. Optimization is validated with alternating A/B runs, bit-exactness or KLD checks, and upstream test suites.
 
 ---
 
@@ -13,7 +13,7 @@ Apart from the engine below, most of my work lives in upstream pull requests and
 - **AllReduce without GPU P2P:** host-mapped pinned ring with flag polling; decode packets fused with the following post-norm and Q8_1 quantization, prefill AllReduce overlapped with pipelined GEMM compute.
 - **Own kernels:** Q4_K / Q6_K GEMV at 95–100% of peak bandwidth, double-buffered FP16 / FP8 WMMA GEMMs with no register spills, WMMA flash attention for prefill and split-KV decode.
 - **Serving:** MTP speculative decoding inside the engine (draft top-k on the GPU), `llama-server` integration through a bridge patch, and logit-parity tooling against llama.cpp and FP32 reference kernels.
-- **At 64K context, same two cards, vs upstream llama.cpp:** decode 14.9 → 57.1 tok/s (3.8x; 2.6x vs my tuned llama.cpp fork), prefill 114.9 → 60.9 s (1.9x, lossless FP16) or 51.0 s (2.25x) with opt-in FP8 prefill.
+- **At 64K context, same two cards, vs upstream llama.cpp:** decode 14.9 → 57.1 tok/s (3.8x; 2.6x vs my tuned llama.cpp fork), prefill 114.9 → 60.9 s (1.9x, default FP16-X) or 51.0 s (2.25x) with opt-in FP8 prefill.
 
 ---
 
